@@ -1488,3 +1488,28 @@ section:not(#home)::before{content:"";position:absolute;top:0;left:8%;right:8%;h
 .brand-logo{display:block;width:230px;max-width:100%;height:auto;min-height:48px;object-fit:contain}
 .footer .brand-link{justify-content:center;margin:0 auto 12px}
 .footer-bottom p{color:#c4cad8!important;font-size:14px;font-weight:500}
+
+
+/* CHAT PANEL RESET: keep global section layout rules away from the floating widget */
+#uj-ai-panel{
+  position:fixed!important;left:auto!important;top:auto!important;right:26px!important;bottom:102px!important;
+  display:none;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  width:min(390px,calc(100vw - 28px))!important;height:min(570px,calc(100dvh - 130px))!important;
+  max-width:calc(100vw - 20px);min-width:0;min-height:320px;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+  overflow:hidden;border:1px solid rgba(159,145,255,.28);border-radius:22px;
+  background:#0d1222;color:#f5f6ff;box-shadow:0 24px 80px rgba(0,0,0,.48);
+}
+#uj-ai-panel::before,#uj-ai-panel::after{display:none!important;content:none!important}
+#uj-ai-panel.is-open{display:flex!important}
+#uj-ai-panel>.uj-ai-header{display:flex!important;flex:0 0 auto;width:100%;max-width:none;min-width:0;margin:0;padding:15px 14px;box-sizing:border-box}
+#uj-ai-panel>.uj-ai-messages{display:flex;flex:1 1 auto;width:100%;min-height:0;max-height:none;margin:0;padding:16px 14px;box-sizing:border-box;overflow-y:auto}
+#uj-ai-panel>.uj-ai-suggestions{display:flex;flex:0 0 auto;width:100%;margin:0;padding:0 12px 12px;box-sizing:border-box}
+#uj-ai-panel>.uj-ai-form{display:flex;flex:0 0 auto;width:100%;margin:0;padding:12px;box-sizing:border-box}
+#uj-ai-panel>.uj-ai-note{display:block;flex:0 0 auto;width:100%;margin:0;padding:0 12px 10px;box-sizing:border-box}
+#uj-ai-panel .uj-ai-form input{width:0;flex:1 1 auto;min-width:0}
+#uj-ai-panel .uj-ai-form button{flex:0 0 44px;width:44px}
+@media(max-width:520px){
+ #uj-ai-panel{right:10px!important;bottom:84px!important;width:calc(100vw - 20px)!important;height:min(620px,calc(100dvh - 105px))!important;min-height:300px;border-radius:19px}
+ #uj-ai-panel>.uj-ai-header{padding:13px 12px}
+}
