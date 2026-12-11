@@ -1316,3 +1316,98 @@ section:not(#home){position:relative;padding:112px 8%;background:var(--bg)}
  .hero-scene{width:100vw;right:-36%;top:22%;opacity:.28}
 }
 @media(max-width:390px){.about-cards{grid-template-columns:1fr}.cinematic-copy .hero-buttons{align-items:stretch}.cinematic-copy .btn,.cinematic-copy .outline-btn{text-align:center}}
+
+
+/* =========================================
+   POLISHED PORTFOLIO FINISH — DEC 2026
+   ========================================= */
+:root{
+  --accent:#ff4654;
+  --accent-soft:#ff7780;
+  --bg:#080809;
+  --panel:#121214;
+  --panel-hi:#19191d;
+  --line:rgba(255,255,255,.11);
+  --muted:#a7a1a3;
+  --white:#f7f5f5;
+}
+::selection{background:#ff4654;color:#fff}
+body{line-height:1.6}
+nav{min-height:76px}
+nav ul li a{position:relative;padding:8px 0}
+nav ul li a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .25s ease}
+nav ul li a:hover::after{width:100%}
+section:not(#home){padding-top:120px;padding-bottom:120px}
+section:not(#home)::before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.section-title{margin-bottom:46px}
+.section-title h2{line-height:1.1}
+.section-intro{max-width:650px;margin:-22px auto 38px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+.about-container{align-items:flex-start}
+.about-text{padding-top:18px}
+.about-text p{max-width:590px}
+.about-journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.about-journey>div{display:flex;flex-direction:column;gap:3px;padding:14px 13px;border-left:1px solid #ff465477;background:linear-gradient(135deg,#ff465410,transparent)}
+.about-journey span{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:800}
+.about-journey strong{font-size:13px;color:#f4f0f0}
+.about-journey small{font-size:10px;line-height:1.5;color:#918b8d}
+.info-card{min-height:145px;display:flex;flex-direction:column;justify-content:center}
+.skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.skill-card{position:relative;overflow:hidden;min-height:235px}
+.skill-card::after{content:"";position:absolute;width:120px;height:120px;right:-55px;bottom:-65px;border:1px solid #ff465422;border-radius:50%;box-shadow:0 0 0 16px #ff465408,0 0 0 32px #ff465405;pointer-events:none}
+.skill-icon{font-size:32px;margin-bottom:20px}
+.skill-status{display:inline-flex;align-self:flex-start;padding:6px 11px;margin-top:10px;font-size:11px}
+.project-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.project-card{position:relative;display:flex;flex-direction:column;min-height:365px;overflow:hidden}
+.project-card::before{content:"";height:3px;position:absolute;left:0;right:100%;top:0;background:var(--accent);transition:right .35s ease}
+.project-card:hover::before{right:0}
+.project-icon{width:64px;height:64px;display:grid;place-items:center;margin:24px 0 18px;border:1px solid #ff465433;background:radial-gradient(circle,#ff46541c,transparent 72%);border-radius:16px;font-size:30px}
+.project-card p{flex:1;line-height:1.85}
+.project-tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.project-tech span{font-size:10px;padding:6px 10px}
+.project-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:20px;color:var(--accent-soft);font-size:12px;font-weight:700;text-decoration:none;letter-spacing:.6px}
+.project-link:hover{color:#fff}
+.project-status{font-size:10px;letter-spacing:.5px;padding:7px 11px}
+.contact-container{align-items:start}
+.contact-info{padding-top:12px}
+.contact-detail a,.contact-detail p{font-size:14px;line-height:1.8}
+.contact-form{border-radius:8px}
+.contact-form label{display:block;margin:16px 0 8px;font-size:12px;color:#d5ced0}
+.contact-form input,.contact-form textarea{width:100%;padding:15px 16px;color:#fff;font:inherit;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.contact-form textarea{min-height:145px;resize:vertical}
+.contact-form button:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+#form-message,#cooldown-timer{font-size:12px;line-height:1.6;margin-top:10px}
+.footer{padding-top:78px}
+.footer-content>p{line-height:1.9}
+.footer-bottom{margin-top:35px}
+.back-to-top{width:48px;height:48px;box-shadow:0 10px 30px #ff465433}
+.reveal{transform:translateY(24px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{transform:translateY(0)}
+@media(max-width:900px){
+  section:not(#home){padding:90px 7%}
+  .skill-grid,.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-container{align-items:stretch}
+  .about-journey{margin-top:26px}
+}
+@media(max-width:600px){
+  nav{min-height:68px}
+  section:not(#home){padding:76px 6%}
+  .section-title{margin-bottom:36px}
+  .section-title h2{font-size:36px}
+  .section-intro{font-size:13px;margin:-14px auto 28px}
+  .about-cards{gap:12px}
+  .info-card{padding:18px;min-height:130px}
+  .info-card h3{font-size:15px}
+  .info-card p{font-size:15px}
+  .about-journey{gap:8px}
+  .about-journey>div{padding:11px 9px}
+  .about-journey small{font-size:9px}
+  .skill-grid,.project-grid{grid-template-columns:1fr}
+  .skill-card{min-height:190px;padding:25px}
+  .project-card{min-height:320px;padding:25px}
+  .contact-container{gap:38px}
+  .contact-form{padding:22px}
+  .footer{padding:58px 6% 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
