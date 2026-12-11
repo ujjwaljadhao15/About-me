@@ -1433,3 +1433,23 @@ section:not(#home)::before{content:"";position:absolute;top:0;left:8%;right:8%;h
 @media (max-width: 450px) {
     .brand-logo { width: 195px; }
 }
+
+
+/* INTERACTIVE THREE.JS AI ORB */
+.hero-scene{overflow:visible}
+.hero-3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0;z-index:2}
+.hero-scene:has(.hero-3d-canvas) .scene-ring,
+.hero-scene:has(.hero-3d-canvas) .scene-core,
+.hero-scene:has(.hero-3d-canvas) .scene-shard,
+.hero-scene:has(.hero-3d-canvas) .scene-glow{opacity:0;visibility:hidden}
+.hero-scene:has(.hero-3d-canvas){opacity:1}
+@media(max-width:900px){
+  .hero-scene{width:min(86vw,560px);right:-9%;top:25%;opacity:.72}
+}
+@media(max-width:600px){
+  .hero-scene{width:112vw;right:-36%;top:20%;opacity:.48}
+  .hero-3d-canvas{pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-scene{animation:none!important}
+}
