@@ -219,6 +219,7 @@ app.get("/script.js", (req, res) => res.sendFile(path.join(__dirname, "script.js
 app.get("/chat-widget.css", (req, res) => res.sendFile(path.join(__dirname, "chat-widget.css")));
 app.get("/chat-widget.js", (req, res) => res.sendFile(path.join(__dirname, "chat-widget.js")));
 app.get("/favicon.svg", (req, res) => res.sendFile(path.join(__dirname, "favicon.svg")));
+app.get("/logo.svg", (req, res) => res.sendFile(path.join(__dirname, "logo.svg")));
 app.use("/images", express.static(path.join(__dirname, "images"), { maxAge: IS_PRODUCTION ? "1h" : 0 }));
 
 app.get("/admin", (req, res) => {
