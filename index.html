@@ -76,64 +76,41 @@
   
 
  
-<!-- HOME SECTION -->
-
-<section id="home">
-
-    <div class="hero-container">
-
-        <div class="hero-content">
-
-            <p class="welcome">
-                WELCOME TO MY PORTFOLIO
-            </p>
-
-            <h1>Hello, I'm <span id="hero-name">Ujjwal</span></h1>
-
-            <h3>
-                <span id="typing-text">
-                    AIML Student
-                </span>
-                <span class="typing-cursor">|</span>
-            </h3>
-
-            <p class="description" id="hero-description">
-                I am an AIML engineering student passionate
-                about technology, programming and building
-                creative projects.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#about" class="btn">
-                    Explore More
-                </a>
-
-                <a href="#contact" class="outline-btn">
-                    Contact Me
-                </a>
-
-            </div>
-
+<!-- CINEMATIC HOME SECTION -->
+<section id="home" class="cinematic-hero">
+    <canvas id="hero-particles" aria-hidden="true"></canvas>
+    <div class="hero-noise" aria-hidden="true"></div>
+    <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+    <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+    <div class="hero-scene" aria-hidden="true">
+        <div class="scene-ring ring-one"></div>
+        <div class="scene-ring ring-two"></div>
+        <div class="scene-core">
+            <div class="core-face"></div>
+            <div class="core-highlight"></div>
         </div>
-
-        <div class="hero-image">
-
-            <div class="profile-glow">
-                <img
-                    src="./images/profile.png"
-                    alt="Ujjwal Jadhao profile photo"
-                >
-            </div>
-
-        </div>
-
+        <div class="scene-shard shard-one"></div>
+        <div class="scene-shard shard-two"></div>
+        <div class="scene-shard shard-three"></div>
+        <div class="scene-glow"></div>
     </div>
-
+    <div class="hero-container cinematic-container">
+        <div class="hero-content cinematic-copy">
+            <p class="welcome"><span class="status-dot"></span> PORTFOLIO / 2026 — NAGPUR, INDIA</p>
+            <p class="hero-kicker">CURIOUS MIND. CREATIVE BUILDER.</p>
+            <h1>I BUILD<br><span class="headline-outline">THE FUTURE</span><span class="headline-period">.</span></h1>
+            <h3><span id="typing-text">AIML Student</span><span class="typing-cursor">_</span></h3>
+            <p class="description" id="hero-description">I'm Ujjwal Jadhao — an AIML engineering student exploring code, creativity and intelligent technology. I turn ideas into things people can experience.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">EXPLORE MY WORK <span aria-hidden="true">↗</span></a>
+                <a href="#about" class="outline-btn">DISCOVER MY STORY</a>
+            </div>
+            <div class="hero-meta"><span>01 / 05</span><span class="meta-line"></span><span>SCROLL TO EXPLORE</span></div>
+        </div>
+        <div class="hero-visual-space" aria-hidden="true"></div>
+    </div>
+    <div class="hero-side-note" aria-hidden="true">DESIGNING · BUILDING · LEARNING</div>
 </section>
-
-
-
 
 <!-- About Section -->
 <section id="about">
