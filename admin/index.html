@@ -11,7 +11,7 @@
   <main class="page-shell">
     <header class="topbar">
       <a class="brand" href="/">UJJWAL<span>.</span></a>
-      <span class="topbar-label">Private Admin Inbox</span>
+      <div class="topbar-right"><span class="secure-indicator"><i></i> SECURE AREA</span><span class="topbar-label">PRIVATE ADMIN</span></div>
     </header>
     <section id="login-panel" class="panel login-panel">
       <p class="eyebrow">PRIVATE ADMIN AREA</p>
@@ -31,7 +31,7 @@
         <div>
           <p class="eyebrow">YOUR PORTFOLIO</p>
           <h1>Messages</h1>
-          <p class="muted">Messages submitted through the “Send Me a Message” form.</p>
+          <p class="muted">A private space for conversations from your portfolio.</p>
         </div>
         <div class="heading-actions">
           <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
@@ -39,8 +39,12 @@
         </div>
       </div>
       <div class="inbox-summary">
-        <strong id="message-count">0 messages</strong>
+        <div class="summary-number"><span class="summary-icon">✉</span><div><strong id="message-count">0 messages</strong><small>IN YOUR INBOX</small></div></div>
         <span class="muted">Newest messages appear first.</span>
+      </div>
+      <div class="inbox-toolbar">
+        <label class="search-box" for="message-search"><span aria-hidden="true">⌕</span><input id="message-search" type="search" placeholder="Search name, email or subject..." autocomplete="off"></label>
+        <span id="last-updated" class="last-updated">Ready when you are</span>
       </div>
       <p id="inbox-status" class="notice" role="status"></p>
       <div id="messages-list" class="messages-list"><p class="muted">Loading messages...</p></div>
