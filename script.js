@@ -222,60 +222,81 @@ console.log("Ujjwal's portfolio frontend ready.");
 
 /* CINEMATIC HERO PARTICLES + POINTER DEPTH */
 (() => {
- const canvas=document.getElementById("hero-particles");
- const hero=document.getElementById("home");
- const scene=document.querySelector(".hero-scene");
- if(!canvas||!hero)return;
- const ctx=canvas.getContext("2d");
- if(!ctx)return;
- const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let w=0,h=0,particles=[],raf=0;
- function resize(){
-   const rect=hero.getBoundingClientRect();
-   const dpr=Math.min(window.devicePixelRatio||1,2);
-   w=rect.width;h=rect.height;
-   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-   ctx.setTransform(dpr,0,0,dpr,0,0);
-   const count=Math.min(85,Math.max(28,Math.floor(w/15)));
-   particles=Array.from({length:count},()=>({
-     x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,
-     a:Math.random()*.55+.12,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18
-   }));
- }
- function draw(){
-   ctx.clearRect(0,0,w,h);
-   for(const p of particles){
-     if(!reduced){p.x+=p.vx;p.y+=p.vy;}
-     if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
-     ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-     ctx.fillStyle="rgba(255,105,112,"+p.a+")";ctx.fill();
-   }
-   if(!reduced)raf=requestAnimationFrame(draw);
- }
- resize();draw();
- window.addEventListener("resize",()=>{cancelAnimationFrame(raf);resize();draw();},{passive:true});
- hero.addEventListener("pointermove",event=>{
-   if(reduced||event.pointerType==="touch"||!scene)return;
-   const rect=hero.getBoundingClientRect();
-   const x=(event.clientX-rect.left)/rect.width-.5;
-   const y=(event.clientY-rect.top)/rect.height-.5;
-   scene.style.transform="translate3d("+(x*-18)+"px,calc(-50% + "+(y*-14)+"px),0) rotateX("+(y*5)+"deg) rotateY("+(x*-7)+"deg)";
- });
- hero.addEventListener("pointerleave",()=>{if(scene&&!reduced)scene.style.transform="";});
-})();
+    const canvas = document.getElementById("hero-particles");
+    const hero = document.getElementById("home");
+    const scene = document.querySelector(".hero-scene");
+    if (!canvas || !hero) return;
 
+    const context = canvas.getContext("2d");
+    if (!context) return;
 
-/* CINEMATIC HERO PARTICLES + POINTER DEPTH */
-(() => {
- const canvas=document.getElementById("hero-particles"),hero=document.getElementById("home"),scene=document.querySelector(".hero-scene");
- if(!canvas||!hero)return;
- const ctx=canvas.getContext("2d");if(!ctx)return;
- const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let w=0,h=0,particles=[],raf=0;
- function resize(){const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);particles=Array.from({length:Math.min(85,Math.max(28,Math.floor(w/15)))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,a:Math.random()*.55+.12,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18}));}
- function draw(){ctx.clearRect(0,0,w,h);for(const p of particles){if(!reduced){p.x+=p.vx;p.y+=p.vy;}if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(255,105,112,"+p.a+")";ctx.fill();}if(!reduced)raf=requestAnimationFrame(draw);}
- resize();draw();
- window.addEventListener("resize",()=>{cancelAnimationFrame(raf);resize();draw();},{passive:true});
- hero.addEventListener("pointermove",e=>{if(reduced||e.pointerType==="touch"||!scene)return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;scene.style.transform="translate3d("+(x*-18)+"px,calc(-50% + "+(y*-14)+"px),0) rotateX("+(y*5)+"deg) rotateY("+(x*-7)+"deg)";});
- hero.addEventListener("pointerleave",()=>{if(scene&&!reduced)scene.style.transform="";});
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let animationFrame = 0;
+
+    function resizeCanvas() {
+        const bounds = hero.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = bounds.width;
+        height = bounds.height;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const count = Math.min(85, Math.max(28, Math.floor(width / 15)));
+        particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 1.5 + 0.35,
+            alpha: Math.random() * 0.45 + 0.12,
+            vx: (Math.random() - 0.5) * 0.18,
+            vy: (Math.random() - 0.5) * 0.18
+        }));
+    }
+
+    function drawParticles() {
+        context.clearRect(0, 0, width, height);
+        particles.forEach((particle) => {
+            if (!reducedMotion) {
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+            }
+            if (particle.x < 0) particle.x = width;
+            if (particle.x > width) particle.x = 0;
+            if (particle.y < 0) particle.y = height;
+            if (particle.y > height) particle.y = 0;
+
+            context.beginPath();
+            context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+            context.fillStyle = "rgba(255, 105, 112, " + particle.alpha + ")";
+            context.fill();
+        });
+
+        if (!reducedMotion) animationFrame = requestAnimationFrame(drawParticles);
+    }
+
+    resizeCanvas();
+    drawParticles();
+
+    window.addEventListener("resize", () => {
+        cancelAnimationFrame(animationFrame);
+        resizeCanvas();
+        drawParticles();
+    }, { passive: true });
+
+    hero.addEventListener("pointermove", (event) => {
+        if (reducedMotion || event.pointerType === "touch" || !scene) return;
+        const bounds = hero.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        scene.style.transform =
+            "translate3d(" + (x * -18) + "px, calc(-50% + " + (y * -14) +
+            "px), 0) rotateX(" + (y * 5) + "deg) rotateY(" + (x * -7) + "deg)";
+    });
+
+    hero.addEventListener("pointerleave", () => {
+        if (scene && !reducedMotion) scene.style.transform = "";
+    });
 })();
