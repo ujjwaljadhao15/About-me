@@ -1528,3 +1528,23 @@ section:not(#home)::before{content:"";position:absolute;top:0;left:8%;right:8%;h
     bottom:88px!important;
   }
 }
+
+
+/* Portfolio improvement pack: project previews, project links and contact CTAs */
+.project-preview{position:relative;display:flex;align-items:center;justify-content:center;min-height:176px;margin:-28px -28px 24px;overflow:hidden;border-radius:17px 17px 0 0;background:radial-gradient(circle at 72% 25%,rgba(124,91,255,.42),transparent 34%),linear-gradient(135deg,#11162a,#090d19)}
+.portfolio-preview .preview-orbit{position:absolute;width:190px;height:190px;border:1px solid rgba(153,133,255,.38);border-radius:50%;transform:rotate(-25deg) scaleX(1.45)}
+.portfolio-preview .preview-wordmark{position:relative;font-size:76px;font-weight:900;letter-spacing:-8px;color:#f6f3ff;text-shadow:0 0 32px rgba(125,95,255,.55)}
+.portfolio-preview .preview-wordmark span{color:#8d7bff}
+.project-preview small{position:absolute;bottom:15px;left:18px;color:#a9b4d1;letter-spacing:2px;font-size:9px}
+.shruu-preview{background:radial-gradient(circle at 75% 20%,rgba(89,107,255,.28),transparent 38%),linear-gradient(135deg,#15102b,#0a1020)}
+.preview-chat{width:min(82%,290px);padding:14px;border:1px solid rgba(160,145,255,.4);border-radius:13px;background:rgba(11,15,31,.9);box-shadow:0 12px 35px rgba(0,0,0,.3)}
+.preview-chat b{display:block;font-size:14px}.preview-chat b span{color:#ff78b7}.preview-chat i{display:block;margin:5px 0 13px;color:#aab5d0;font-size:10px;font-style:normal}
+.preview-chat em{display:block;padding:9px 10px;border-radius:9px;background:#202945;color:#e8edff;font-size:11px;font-style:normal}
+.preview-chat strong{display:block;margin-top:10px;color:#a997ff;font-size:9px;letter-spacing:2px}
+.project-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.project-actions a,.contact-action{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid rgba(142,125,255,.42);border-radius:999px;color:#e8e2ff;text-decoration:none;font-size:12px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
+.project-actions a:hover,.contact-action:hover{background:rgba(125,99,255,.17);border-color:#9c87ff;transform:translateY(-2px)}
+.contact-quick-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.contact-action{padding:11px 16px;font-size:13px}
+.email-action{background:rgba(125,99,255,.14)}.linkedin-action{border-color:rgba(68,145,255,.5)}.github-action{border-color:rgba(255,255,255,.28)}
+@media(max-width:600px){.project-preview{min-height:150px}.project-actions a{flex:1 1 auto}.contact-quick-actions{gap:8px}}
