@@ -1513,3 +1513,36 @@ section:not(#home)::before{content:"";position:absolute;top:0;left:8%;right:8%;h
  #uj-ai-panel{right:10px!important;bottom:84px!important;width:calc(100vw - 20px)!important;height:min(620px,calc(100dvh - 105px))!important;min-height:300px;border-radius:19px}
  #uj-ai-panel>.uj-ai-header{padding:13px 12px}
 }
+
+/* UJ WEB & TECH — MONETIZATION REDESIGN */
+:root{--uj-purple:#8b7bff;--uj-blue:#4aa8ff}
+body{background:#080b16;color:#f4f5ff}
+nav{background:rgba(8,11,22,.9);border-bottom:1px solid rgba(155,151,255,.16)}
+nav ul li a:hover{color:var(--uj-purple)}
+.nav-cta{padding:10px 16px!important;border:1px solid rgba(139,123,255,.55);border-radius:999px;color:#fff!important;background:linear-gradient(110deg,rgba(139,123,255,.17),rgba(74,168,255,.12))}
+.welcome,.hero-kicker,.hero-trust-note{color:#a9a3ff}
+.headline-outline{background:linear-gradient(100deg,#b6aaff,#62baff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cinematic-copy .btn,.btn{background:linear-gradient(110deg,#7865f5,#347fda);box-shadow:0 10px 32px rgba(91,103,239,.24)}
+.outline-btn{border-color:rgba(169,163,255,.55)}
+.hero-trust-note{font-size:12px;margin-top:18px;color:#a8b1d2}
+.hero-scene{filter:hue-rotate(22deg) saturate(1.15)}
+#services{background:linear-gradient(180deg,#0b1020,#090d19)!important}
+.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1200px;margin:0 auto}
+.service-card{display:flex;flex-direction:column;min-height:300px;padding:26px 22px;border:1px solid rgba(153,146,255,.18);border-radius:18px;background:linear-gradient(145deg,rgba(25,30,58,.92),rgba(13,18,34,.96));box-shadow:0 18px 48px #0003;transition:transform .3s,border-color .3s}
+.service-card:hover{transform:translateY(-7px);border-color:rgba(139,123,255,.65)}
+.service-card h3{font-size:18px;color:#f5f5ff;margin:15px 0 10px}
+.service-card p{font-size:13px;line-height:1.8;color:#aeb7d0;flex:1}
+.service-card strong{display:block;font-size:23px;color:#fff;margin:18px 0 12px}
+.service-card a{color:#aaa1ff;text-decoration:none;font-size:12px;font-weight:700}
+.pricing-note{max-width:900px;margin:22px auto 0;text-align:center;color:#8490ad;font-size:11px;line-height:1.7}
+.project-card{background:linear-gradient(145deg,#171d38,#0e1427);border-color:rgba(145,143,255,.17)}
+.project-card.featured{border-color:rgba(139,123,255,.58)}
+.project-number,.project-tech span{color:#aaa1ff}
+.project-tech span{background:rgba(139,123,255,.09);border-color:rgba(139,123,255,.22)}
+#contact{background:linear-gradient(180deg,#090d19,#080b16)!important}
+.whatsapp-cta{display:inline-flex;align-items:center;justify-content:center;margin:20px 0 8px;padding:13px 18px;border-radius:999px;text-decoration:none;color:#fff;font-size:12px;font-weight:800;background:linear-gradient(110deg,#167d59,#15966a)}
+.contact-form{background:linear-gradient(145deg,#171d38,#0e1427);border-color:rgba(145,143,255,.2)}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--uj-purple);box-shadow:0 0 0 3px rgba(139,123,255,.13)}
+.footer{background:#070a14;border-top:1px solid rgba(145,143,255,.16)}
+@media(max-width:1050px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.service-grid{grid-template-columns:1fr}.service-card{min-height:260px;padding:23px}.nav-cta{display:inline-flex!important}.hero-trust-note{line-height:1.7}.whatsapp-cta{width:100%}}
