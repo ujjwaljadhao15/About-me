@@ -31,6 +31,8 @@ let ADMIN_PASSWORD_HASH;
 const DISK_PATH = "/var/data";
 const DATA_DIRECTORY = fs.existsSync(DISK_PATH) ? DISK_PATH : path.join(__dirname, "data");
 const MESSAGES_FILE = path.join(DATA_DIRECTORY, "messages.json");
+const ANALYTICS_FILE = path.join(DATA_DIRECTORY, "analytics.json");
+let analytics = { days: {} };
 let messages = [];
 let saveQueue = Promise.resolve();
 
@@ -222,6 +224,10 @@ app.get("/favicon.svg", (req, res) => res.sendFile(path.join(__dirname, "favicon
 app.get("/logo.svg", (req, res) => res.sendFile(path.join(__dirname, "logo.svg")));
 app.use("/images", express.static(path.join(__dirname, "images"), { maxAge: IS_PRODUCTION ? "1h" : 0 }));
 
+app.get("/admin/analytics", requireAdmin, (req, res) => { res.set("Cache-Control", "no-store"); res.sendFile(path.join(__dirname, "admin", "analytics.html")); });
+app.get("/admin/analytics.css", requireAdmin, (req, res) => res.sendFile(path.join(__dirname, "admin", "analytics.css")));
+app.get("/admin/analytics.js", requireAdmin, (req, res) => res.sendFile(path.join(__dirname, "admin", "analytics.js")));
+
 app.get("/admin", (req, res) => {
     res.set("Cache-Control", "no-store");
     res.sendFile(path.join(__dirname, "admin", "index.html"));
@@ -272,6 +278,7 @@ app.post("/api/contact", sameOrigin, async (req, res, next) => {
         if (messages.length > MAX_MESSAGES) messages = messages.slice(0, MAX_MESSAGES);
 
         await saveMessages();
+        await recordAnalytics("contact_submit");
         ipCooldowns.set(ip, Date.now() + MESSAGE_COOLDOWN_MS);
 
         return res.status(201).json({
@@ -287,6 +294,56 @@ app.post("/api/contact", sameOrigin, async (req, res, next) => {
     }
 });
 
+
+/* Privacy-conscious aggregate analytics. No IP, name, email or message content is recorded. */
+const analyticsLimiter = rateLimit({ windowMs: 60 * 1000, limit: 60, standardHeaders: "draft-8", legacyHeaders: false });
+async function loadAnalytics() {
+    await fs.promises.mkdir(DATA_DIRECTORY, { recursive: true });
+    try {
+        const parsed = JSON.parse(await fs.promises.readFile(ANALYTICS_FILE, "utf8"));
+        analytics = parsed && parsed.days && typeof parsed.days === "object" ? parsed : { days: {} };
+    } catch (error) {
+        if (error.code !== "ENOENT") console.error("Could not read analytics file:", error.message);
+        analytics = { days: {} };
+    }
+}
+async function saveAnalytics() {
+    await fs.promises.mkdir(DATA_DIRECTORY, { recursive: true });
+    const temp = ANALYTICS_FILE + ".tmp";
+    await fs.promises.writeFile(temp, JSON.stringify(analytics), "utf8");
+    await fs.promises.rename(temp, ANALYTICS_FILE);
+}
+async function recordAnalytics(type, project) {
+    const day = new Date().toISOString().slice(0, 10);
+    if (!analytics.days[day]) analytics.days[day] = { visitors: 0, pageViews: 0, contacts: 0, projects: {} };
+    const entry = analytics.days[day];
+    if (type === "visitor") entry.visitors += 1;
+    if (type === "page_view") entry.pageViews += 1;
+    if (type === "contact_submit") entry.contacts += 1;
+    if (type === "project_click" && project) entry.projects[project] = (entry.projects[project] || 0) + 1;
+    const cutoff = new Date(Date.now() - 45 * 86400000).toISOString().slice(0, 10);
+    for (const key of Object.keys(analytics.days)) if (key < cutoff) delete analytics.days[key];
+    await saveAnalytics();
+}
+app.post("/api/analytics/event", sameOrigin, analyticsLimiter, async (req, res) => {
+    const { type, project } = req.body || {};
+    if (!["visitor", "page_view", "project_click"].includes(type)) return res.status(400).json({ error: "Unsupported analytics event." });
+    const safeProject = typeof project === "string" && /^[a-z0-9-]{1,48}$/.test(project) ? project : null;
+    if (type === "project_click" && !safeProject) return res.status(400).json({ error: "Invalid project identifier." });
+    try { await recordAnalytics(type, safeProject); res.set("Cache-Control", "no-store"); return res.status(204).end(); }
+    catch (error) { console.error("Analytics write failed:", error.message); return res.status(503).json({ error: "Analytics is temporarily unavailable." }); }
+});
+app.get("/api/admin/analytics", requireAdmin, (req, res) => {
+    const dates = Object.keys(analytics.days).sort().slice(-30);
+    const summary = { visitors: 0, pageViews: 0, contacts: 0, projects: {}, daily: [] };
+    for (const date of dates) {
+        const day = analytics.days[date];
+        summary.visitors += day.visitors || 0; summary.pageViews += day.pageViews || 0; summary.contacts += day.contacts || 0;
+        for (const [name, count] of Object.entries(day.projects || {})) summary.projects[name] = (summary.projects[name] || 0) + count;
+        summary.daily.push({ date, visitors: day.visitors || 0, pageViews: day.pageViews || 0, contacts: day.contacts || 0 });
+    }
+    res.set("Cache-Control", "no-store"); res.json(summary);
+});
 
 /* Public AI portfolio assistant. Gemini API key stays on the server. */
 const chatLimiter = rateLimit({
@@ -397,11 +454,13 @@ app.use((error, req, res, next) => {
 
 async function start() {
     await loadMessages();
+    await loadAnalytics();
     ADMIN_PASSWORD_HASH = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12);
 
     app.listen(PORT, "0.0.0.0", () => {
         console.log("Portfolio service listening on port " + PORT);
         console.log("Admin inbox: /admin");
+        console.log("Private analytics: /admin/analytics");
         console.log("Message storage: " + MESSAGES_FILE);
     });
 
