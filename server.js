@@ -281,7 +281,7 @@ app.post("/api/contact", sameOrigin, async (req, res, next) => {
         if (messages.length > MAX_MESSAGES) messages = messages.slice(0, MAX_MESSAGES);
 
         await saveMessages();
-        await recordAnalytics("contact_submit");
+        try { await recordAnalytics("contact_submit"); } catch (analyticsError) { console.error("Contact analytics update failed:", analyticsError.message); }
         ipCooldowns.set(ip, Date.now() + MESSAGE_COOLDOWN_MS);
 
         return res.status(201).json({
