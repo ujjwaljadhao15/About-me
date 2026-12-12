@@ -65,10 +65,7 @@
     <ul id="nav-links">
 
         <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#services">Services</a></li><li><a href="#projects">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a class="nav-cta" href="#contact">Hire Us ↗</a></li>
 
     </ul>
 
@@ -97,14 +94,14 @@
     </div>
     <div class="hero-container cinematic-container">
         <div class="hero-content cinematic-copy">
-            <p class="welcome"><span class="status-dot"></span> PORTFOLIO / 2026 — NAGPUR, INDIA</p>
-            <p class="hero-kicker">CURIOUS MIND. CREATIVE BUILDER.</p>
-            <h1>I BUILD<br><span class="headline-outline">THE FUTURE</span><span class="headline-period">.</span></h1>
-            <h3><span id="typing-text">AIML Student</span><span class="typing-cursor">_</span></h3>
-            <p class="description" id="hero-description">I'm Ujjwal Jadhao — an AIML engineering student exploring code, creativity and intelligent technology. I turn ideas into things people can experience.</p>
+            <p class="welcome"><span class="status-dot"></span> UJ WEB & TECH / NAGPUR, INDIA</p>
+            <p class="hero-kicker">WEB DESIGN • DEVELOPMENT • DIGITAL SOLUTIONS</p>
+            <h1>WE BUILD<br><span class="headline-outline">YOUR DIGITAL</span><span class="headline-period">.</span></h1>
+            <h3><span id="typing-text">Websites for businesses & students</span><span class="typing-cursor">_</span></h3>
+            <p class="description" id="hero-description">Modern, mobile-friendly websites that help businesses get discovered and help students showcase their skills.</p>
             <div class="hero-buttons">
-                <a href="#projects" class="btn">EXPLORE MY WORK <span aria-hidden="true">↗</span></a>
-                <a href="#about" class="outline-btn">DISCOVER MY STORY</a>
+                <a href="#contact" class="btn">GET A WEBSITE <span aria-hidden="true">↗</span></a>
+                <a href="#projects" class="outline-btn">VIEW OUR WORK</a>
             </div>
             <div class="hero-meta"><span>01 / 05</span><span class="meta-line"></span><span>SCROLL TO EXPLORE</span></div>
         </div>
@@ -119,12 +116,12 @@
     <div class="hero-side-note" aria-hidden="true">DESIGNING · BUILDING · LEARNING</div>
 </section>
 
-<!-- About Section -->
+<section id="services"><div class="section-title"><p>WHAT WE CAN BUILD</p><h2>Services That <span>Move You Forward</span></h2></div><p class="section-intro">Affordable digital services for local businesses, students and creators.</p><div class="service-grid"><article class="service-card"><h3>Business Websites</h3><p>Mobile-friendly websites for shops, coaching classes and small businesses.</p><strong>Starting at ₹2,999</strong><a href="#contact" data-service="Business website">Discuss a website ↗</a></article><article class="service-card"><h3>Student Portfolios</h3><p>Showcase skills, projects, resume and achievements.</p><strong>Starting at ₹1,499</strong><a href="#contact" data-service="Student portfolio">Build my portfolio ↗</a></article><article class="service-card"><h3>Landing Pages</h3><p>Focused pages for events, promotions and products.</p><strong>Starting at ₹999</strong><a href="#contact" data-service="Landing page">Plan a landing page ↗</a></article><article class="service-card"><h3>Data & Spreadsheet Work</h3><p>Data entry, organising information and spreadsheet formatting.</p><strong>Starting at ₹299</strong><a href="#contact" data-service="Data entry">Discuss your task ↗</a></article></div><p class="pricing-note">Introductory prices. Final quotes depend on scope. Domain, hosting and paid services are separate.</p></section>\n<!-- About Section -->
 <section id="about">
 
     <div class="section-title">
         <p>GET TO KNOW ME</p>
-        <h2>About <span>Me</span></h2>
+        <h2>About <span>UJ Web & Tech</span></h2>
     </div>
 
     <div class="about-container">
@@ -144,7 +141,7 @@
                 and Python while improving my coding skills.
             </p>
 
-            <a href="#skills" class="btn">My Skills</a>
+            <a href="#contact" class="btn">Start a Project</a>
         </div>
 
         <div class="about-cards">
@@ -336,7 +333,7 @@
 
     <div class="section-title">
         <p>LET'S CONNECT</p>
-        <h2>Contact <span>Me</span></h2>
+        <h2>Let's Build <span>Something</span></h2>
     </div>
 
     <div class="contact-container">
@@ -396,7 +393,7 @@
 
         <form class="contact-form" id="contact-form">
 
-            <h3>Send Me a Message</h3>
+            <h3>Project enquiry</h3>
 
             <label for="name">Your Name</label>
             <input
@@ -493,7 +490,7 @@
 
             <p>
                 © <span id="current-year"></span>
-                Ujjwal Jadhao. All Rights Reserved.
+                UJ Web & Tech. All Rights Reserved.
             </p>
 
             <a href="#home">Back to Home ↑</a>
@@ -515,7 +512,7 @@
 </button>
 
 <!-- YOUR PORTFOLIO JAVASCRIPT -->
-<script src="script.js"></script>
+<script src="script.js"></script>\n<script>document.querySelectorAll("[data-service]").forEach(link=>link.addEventListener("click",()=>{const s=document.getElementById("subject");if(s)s.value=link.dataset.service;}));</script>
 <script type="module" src="hero-3d.js"></script>
 
 
