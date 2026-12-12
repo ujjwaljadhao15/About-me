@@ -33,3 +33,59 @@
 .uj-ai-avatar{overflow:hidden;background:linear-gradient(135deg,#24163f,#121a38);border:1px solid rgba(194,145,255,.65);border-radius:13px}
 .uj-ai-avatar .shruu-logo{width:100%;height:100%}
 @media(max-width:520px){#uj-ai-launcher{right:17px;bottom:18px;min-height:56px;gap:8px;padding:6px 7px 6px 13px;font-size:12px}#uj-ai-launcher .shruu-logo{width:42px;height:42px;flex-basis:42px}}
+
+/* Final responsive launcher layout: keep the label beside the logo */
+#uj-ai-launcher{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  height:auto!important;
+  min-width:0!important;
+  max-width:calc(100vw - 40px)!important;
+  min-height:62px!important;
+  padding:7px 8px 7px 16px!important;
+  gap:10px!important;
+  white-space:nowrap!important;
+  line-height:1.2!important;
+}
+#uj-ai-launcher .uj-ai-launcher-label{
+  display:block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  font-size:14px!important;
+  line-height:1.2!important;
+}
+#uj-ai-launcher .uj-ai-launcher-label strong{white-space:nowrap!important}
+#uj-ai-launcher .shruu-logo{
+  display:block!important;
+  flex:0 0 48px!important;
+  width:48px!important;
+  height:48px!important;
+  max-width:none!important;
+}
+@media(max-width:520px){
+  #uj-ai-launcher{
+    right:12px!important;
+    bottom:18px!important;
+    max-width:calc(100vw - 24px)!important;
+    min-height:56px!important;
+    padding:6px 7px 6px 12px!important;
+    gap:8px!important;
+  }
+  #uj-ai-launcher .uj-ai-launcher-label{font-size:12px!important}
+  #uj-ai-launcher .shruu-logo{
+    flex-basis:42px!important;
+    width:42px!important;
+    height:42px!important;
+  }
+}
+@media(max-width:360px){
+  #uj-ai-launcher{gap:6px!important;padding-left:9px!important}
+  #uj-ai-launcher .uj-ai-launcher-label{font-size:11px!important}
+}
