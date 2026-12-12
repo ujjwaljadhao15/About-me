@@ -1513,3 +1513,18 @@ section:not(#home)::before{content:"";position:absolute;top:0;left:8%;right:8%;h
  #uj-ai-panel{right:10px!important;bottom:84px!important;width:calc(100vw - 20px)!important;height:min(620px,calc(100dvh - 105px))!important;min-height:300px;border-radius:19px}
  #uj-ai-panel>.uj-ai-header{padding:13px 12px}
 }
+
+/* Keep the back-to-top control clear of the Shruu AI launcher */
+.back-to-top,
+.back-to-top.show{
+  right:26px!important;
+  bottom:104px!important;
+  z-index:1100!important;
+}
+@media(max-width:520px){
+  .back-to-top,
+  .back-to-top.show{
+    right:18px!important;
+    bottom:88px!important;
+  }
+}
