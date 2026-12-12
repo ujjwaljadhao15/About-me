@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Portfolio Analytics | Ujjwal</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="stylesheet" href="/admin/analytics.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar"><a class="brand" href="/">UJJWAL<span>.</span></a><div class="topbar-right"><span class="secure-indicator"><i></i> SECURE AREA</span><a class="secondary-button" href="/admin">Message inbox</a><button id="logout-button" class="secondary-button" type="button">Log out</button></div></header>
+    <section class="analytics-shell">
+      <p class="eyebrow">YOUR PORTFOLIO</p><h1>Website Analytics</h1><p class="muted">Last 30 days · Aggregate activity only. No visitor names, email addresses or IP addresses are collected.</p>
+      <p id="analytics-status" class="notice" role="status">Loading analytics…</p>
+      <div class="analytics-cards">
+        <article class="metric-card"><small>ESTIMATED UNIQUE VISITORS</small><strong id="visitors">—</strong></article>
+        <article class="metric-card"><small>PAGE VIEWS</small><strong id="page-views">—</strong></article>
+        <article class="metric-card"><small>CONTACT ENQUIRIES</small><strong id="contacts">—</strong></article>
+      </div>
+      <section class="analytics-panel"><h2>Popular projects</h2><div id="popular-projects" class="popular-list"><p class="muted">No project clicks yet.</p></div></section>
+      <section class="analytics-panel"><h2>Daily activity</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Visitors</th><th>Views</th><th>Enquiries</th></tr></thead><tbody id="daily-rows"><tr><td colspan="4">No activity yet.</td></tr></tbody></table></div></section>
+      <p class="analytics-footnote">Note: estimated unique visitors are counted once per browser per day. On Render Free, local analytics files may be cleared during restarts or redeploys unless persistent storage is configured.</p>
+    </section>
+    <footer class="admin-footer"><a href="/admin">← Back to message inbox</a><span>Private analytics · Admin access required.</span></footer>
+  </main>
+  <script src="/admin/analytics.js" defer></script>
+</body></html>
