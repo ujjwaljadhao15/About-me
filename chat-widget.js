@@ -1,4 +1,4 @@
-/* UJ AI — portfolio assistant */
+/* shru — portfolio assistant */
 (() => {
   const launcher = document.getElementById("uj-ai-launcher");
   const panel = document.getElementById("uj-ai-panel");
@@ -43,7 +43,7 @@
   function renderHistory() {
     messagesEl.replaceChildren();
     if (!history.length) {
-      addMessage("assistant", "Hi! I'm UJ AI, Ujjwal's portfolio assistant. Ask me about his skills, projects, learning journey, or anything about technology.");
+      addMessage("assistant", "Hi! I'm shru, Ujjwal's portfolio assistant. Ask me about his skills, projects, learning journey, or anything about technology.");
       return;
     }
     history.forEach((message) => addMessage(message.role, message.content));
@@ -58,7 +58,7 @@
     saveHistory();
     input.value = "";
     sendButton.disabled = true;
-    const typing = addMessage("assistant", "UJ AI is thinking…", { typing: true, id: "uj-ai-typing" });
+    const typing = addMessage("assistant", "shru is thinking…", { typing: true, id: "uj-ai-typing" });
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
