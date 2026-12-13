@@ -1548,3 +1548,41 @@ section:not(#home)::before{content:"";position:absolute;top:0;left:8%;right:8%;h
 .contact-action{padding:11px 16px;font-size:13px}
 .email-action{background:rgba(125,99,255,.14)}.linkedin-action{border-color:rgba(68,145,255,.5)}.github-action{border-color:rgba(255,255,255,.28)}
 @media(max-width:600px){.project-preview{min-height:150px}.project-actions a{flex:1 1 auto}.contact-quick-actions{gap:8px}}
+
+
+/* UJ WEB & TECH BUSINESS SECTIONS */
+.business-section,.pricing-section{padding:100px 8%;background:#090b16}
+.pricing-section{background:#0d1020}
+.business-intro{max-width:760px;margin:-28px auto 42px;text-align:center;color:#aeb8ce;line-height:1.8}
+.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1240px;margin:0 auto}
+.service-card,.price-card{position:relative;padding:27px 23px;background:linear-gradient(150deg,rgba(31,29,59,.92),rgba(13,18,34,.96));border:1px solid rgba(139,116,255,.22);border-radius:18px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.service-card:hover,.price-card:hover{transform:translateY(-7px);border-color:rgba(157,133,255,.72);box-shadow:0 16px 45px rgba(60,49,150,.18)}
+.service-icon{display:grid;place-items:center;width:45px;height:45px;margin-bottom:22px;border-radius:13px;background:linear-gradient(135deg,#7857ff,#286bdb);color:white;font-size:22px}
+.service-label,.price-tag{color:#a995ff!important;font-size:10px!important;letter-spacing:2px;font-weight:800}
+.service-card h3,.price-card h3{margin:10px 0 12px;color:#fff;font-size:21px}
+.service-card>p:not(.service-label){color:#aab5cc;font-size:14px;line-height:1.75;min-height:98px}
+.service-link{display:inline-block;margin-top:18px;color:#c5b8ff;text-decoration:none;font-size:12px;font-weight:700}
+.service-link:hover{color:#fff}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1240px;margin:0 auto}
+.price-card{display:flex;flex-direction:column}
+.price-featured{border-color:#8f79ff;box-shadow:0 0 35px rgba(113,86,255,.13)}
+.price{margin:13px 0 20px;color:#fff;font-size:38px;font-weight:800;letter-spacing:-1px}
+.price>span{color:#a995ff;font-size:24px;vertical-align:top}
+.price small{display:block;margin-top:3px;color:#8e9ab4;font-size:11px;font-weight:500;letter-spacing:0}
+.price-card ul{display:grid;gap:12px;list-style:none;margin:0 0 26px;padding:0;flex:1}
+.price-card li{color:#c0c9dc;font-size:13px;line-height:1.5}
+.price-card li:before{content:"✓";color:#a995ff;font-weight:800;margin-right:9px}
+.price-button{display:block;padding:12px 14px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(110deg,#7658f4,#326bd5);border-radius:999px;font-size:12px;font-weight:800;transition:filter .2s,transform .2s}
+.price-button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.pricing-note{max-width:850px;margin:24px auto 0;color:#8592ad;text-align:center;font-size:12px;line-height:1.7}
+.business-cta{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:65px 8%;background:radial-gradient(circle at 85% 20%,rgba(103,78,230,.23),transparent 35%),#111329;border-top:1px solid rgba(151,128,255,.18);border-bottom:1px solid rgba(151,128,255,.18)}
+.business-cta>div:first-child{max-width:650px}
+.business-cta h2{margin:10px 0;color:#fff;font-size:clamp(30px,4vw,46px)}
+.business-cta h2 span{color:#a995ff}
+.business-cta p:not(.service-label){color:#aab5cc;line-height:1.8}
+.business-cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.business-cta .btn{background:linear-gradient(110deg,#7658f4,#326bd5);color:#fff}
+.business-cta .outline-btn{border-color:#8f79ff;color:#d8d0ff}
+@media(max-width:1050px){.service-grid,.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.business-section,.pricing-section{padding:75px 6%}.service-grid,.pricing-grid{grid-template-columns:1fr}.service-card>p:not(.service-label){min-height:0}.business-cta{padding:55px 6%;flex-direction:column;align-items:flex-start}.business-cta-actions{justify-content:flex-start}.business-cta-actions a{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.service-card,.price-card,.price-button{transition:none}}
