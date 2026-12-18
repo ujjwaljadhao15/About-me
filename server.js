@@ -22,8 +22,14 @@ if (process.env.ADMIN_PASSWORD.length < 12) {
     process.exit(1);
 }
 
-/* Session signing secret is created automatically. It changes on restart. */
-const SESSION_SECRET = crypto.randomBytes(48);
+/* A stable secret is required so sessions remain valid across restarts.
+   Configure SESSION_SECRET in the hosting provider, never in Git. */
+const SESSION_SECRET_VALUE = process.env.SESSION_SECRET || "";
+if (SESSION_SECRET_VALUE.length < 32) {
+    console.error("Set SESSION_SECRET in the Render Environment tab (use a random value of at least 32 characters).");
+    process.exit(1);
+}
+const SESSION_SECRET = crypto.createHash("sha256").update(SESSION_SECRET_VALUE, "utf8").digest();
 let ADMIN_PASSWORD_HASH;
 
 /* Use a Render persistent disk automatically when one is mounted at /var/data.
@@ -198,16 +204,27 @@ function requireAdmin(req, res, next) {
 
 function sameOrigin(req, res, next) {
     const origin = req.get("origin");
-    if (origin) {
-        const expected = req.protocol + "://" + req.get("host");
-        if (origin !== expected) return res.status(403).json({ error: "Request origin was not accepted." });
+    const configuredOrigin = process.env.APP_ORIGIN || process.env.RENDER_EXTERNAL_URL || (IS_PRODUCTION ? "" : req.protocol + "://" + req.get("host"));
+    if (!origin || !configuredOrigin) {
+        return res.status(403).json({ error: "A valid same-site request origin is required." });
+    }
+    let expected;
+    try {
+        expected = new URL(configuredOrigin).origin;
+    } catch {
+        return res.status(500).json({ error: "The site's APP_ORIGIN setting is invalid." });
+    }
+    if (origin !== expected) return res.status(403).json({ error: "Request origin was not accepted." });
+    const fetchSite = req.get("sec-fetch-site");
+    if (fetchSite && !["same-origin", "none"].includes(fetchSite)) {
+        return res.status(403).json({ error: "Cross-site requests are not accepted." });
     }
     next();
 }
 
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 8,
+    limit: 5,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     message: { error: "Too many login attempts. Wait 15 minutes and try again." }
@@ -232,11 +249,20 @@ app.get("/admin/analytics.css", requireAdmin, (req, res) => res.sendFile(path.jo
 app.get("/admin/analytics.js", requireAdmin, (req, res) => res.sendFile(path.join(__dirname, "admin", "analytics.js")));
 
 app.get("/admin", (req, res) => {
-    res.set("Cache-Control", "no-store");
+    res.set("Cache-Control", "no-store, max-age=0");
+    res.set("Pragma", "no-cache");
     res.sendFile(path.join(__dirname, "admin", "index.html"));
 });
-app.get("/admin/admin.css", (req, res) => res.sendFile(path.join(__dirname, "admin", "admin.css")));
-app.get("/admin/admin.js", (req, res) => res.sendFile(path.join(__dirname, "admin", "admin.js")));
+app.get("/admin/admin.css", (req, res) => { res.set("Cache-Control", "no-store"); res.sendFile(path.join(__dirname, "admin", "admin.css")); });
+app.get("/admin/admin.js", (req, res) => { res.set("Cache-Control", "no-store"); res.sendFile(path.join(__dirname, "admin", "admin.js")); });
+
+const contactLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 3,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: { error: "Too many contact attempts. Please wait and try again later." }
+});
 
 /* Contact rate-limit status, used to display the five-minute timer. */
 app.get("/api/contact/cooldown", (req, res) => {
@@ -246,7 +272,7 @@ app.get("/api/contact/cooldown", (req, res) => {
 });
 
 /* Save public contact submissions and enforce one accepted message per IP per five minutes. */
-app.post("/api/contact", sameOrigin, async (req, res, next) => {
+app.post("/api/contact", sameOrigin, contactLimiter, async (req, res, next) => {
     const ip = getClientIp(req);
     const remainingSeconds = getRemainingCooldown(ip);
 
@@ -299,7 +325,7 @@ app.post("/api/contact", sameOrigin, async (req, res, next) => {
 
 
 /* Privacy-conscious aggregate analytics. No IP, name, email or message content is recorded. */
-const analyticsLimiter = rateLimit({ windowMs: 60 * 1000, limit: 60, standardHeaders: "draft-8", legacyHeaders: false });
+const analyticsLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: "draft-8", legacyHeaders: false });
 async function loadAnalytics() {
     await fs.promises.mkdir(DATA_DIRECTORY, { recursive: true });
     try {
@@ -351,7 +377,7 @@ app.get("/api/admin/analytics", requireAdmin, (req, res) => {
 /* Public AI portfolio assistant. Gemini API key stays on the server. */
 const chatLimiter = rateLimit({
     windowMs: 5 * 60 * 1000,
-    limit: 15,
+    limit: 10,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     message: { error: "You've sent several messages. Please wait a few minutes and try again." }
