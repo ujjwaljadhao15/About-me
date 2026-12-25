@@ -1,0 +1,35 @@
+/* Sci-fi cinematic motion layer — lightweight, responsive and accessible */
+:root{--scifi-cyan:#54e7ff;--scifi-violet:#9878ff;--scifi-glow:rgba(84,231,255,.18)}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(ellipse at 15% 18%,rgba(67,80,190,.09),transparent 34%),radial-gradient(ellipse at 85% 72%,rgba(0,190,255,.055),transparent 30%)}
+#scifi-progress{position:fixed;top:0;left:0;width:100%;height:2px;z-index:99980;pointer-events:none;background:rgba(255,255,255,.05)}
+#scifi-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--scifi-violet),var(--scifi-cyan));box-shadow:0 0 12px var(--scifi-cyan)}
+body:after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.12;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(150,190,255,.08) 4px);mix-blend-mode:screen}
+.cinematic-hero{isolation:isolate;overflow:hidden}
+.cinematic-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(84,231,255,.035) 48%,transparent 72%);background-size:220% 100%;animation:scifiSweep 12s linear infinite}
+.cinematic-hero:after{content:"";position:absolute;inset:22px;z-index:1;pointer-events:none;border:1px solid rgba(111,204,255,.12);clip-path:polygon(0 0,15% 0,15% 1px,1px 1px,1px 15%,0 15%,0 0,100% 0,100% 15%,calc(100% - 1px) 15%,calc(100% - 1px) 1px,85% 1px,85% 0,100% 0,100% 100%,85% 100%,85% calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) 85%,100% 85%,100% 100%,0 100%,0 85%,1px 85%,1px calc(100% - 1px),15% calc(100% - 1px),15% 100%,0 100%)}
+.hero-kicker,.welcome,.hero-meta,.hero-side-note{ text-shadow:0 0 18px rgba(84,231,255,.25)}
+.hero-content h1{animation:scifiTitleIn 1s cubic-bezier(.16,1,.3,1) both}
+.hero-content .description{animation:scifiTitleIn 1s .2s both}
+.hero-visual-space{perspective:1100px}
+.portrait-frame{transform-style:preserve-3d}
+.portrait-frame:after{content:"";position:absolute;inset:-12px;border:1px solid rgba(84,231,255,.25);border-radius:inherit;pointer-events:none;transform:translateZ(28px);box-shadow:0 0 30px rgba(84,231,255,.08),inset 0 0 24px rgba(84,231,255,.05)}
+.scene-ring{filter:drop-shadow(0 0 8px rgba(84,231,255,.32))}
+.scene-core{filter:drop-shadow(0 0 22px rgba(128,100,255,.5))}
+.btn,.contact-action,.project-actions a{position:relative;overflow:hidden}
+.btn:after,.contact-action:after,.project-actions a:after{content:"";position:absolute;top:-60%;left:-80%;width:45%;height:220%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transition:left .65s}
+.btn:hover:after,.contact-action:hover:after,.project-actions a:hover:after{left:140%}
+.skill-card,.info-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.skill-card:hover,.info-card:hover{transform:translateY(-8px) scale(1.015);border-color:rgba(84,231,255,.48);box-shadow:0 15px 45px rgba(44,110,180,.13)}
+.section-title h2 span{ text-shadow:0 0 24px rgba(141,120,255,.28)}
+.scifi-hud{position:absolute;z-index:2;pointer-events:none;color:rgba(129,222,255,.68);font:600 9px/1.5 monospace;letter-spacing:2px}
+.scifi-hud-top{top:34px;right:5%;text-align:right}
+.scifi-hud-bottom{bottom:32px;left:5%}
+.scifi-hud i{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--scifi-cyan);box-shadow:0 0 12px var(--scifi-cyan);animation:scifiBlink 1.8s infinite}
+.scifi-spark{position:fixed;width:3px;height:3px;border-radius:50%;background:#9cefff;box-shadow:0 0 12px 2px rgba(84,231,255,.45);pointer-events:none;z-index:4;opacity:0;animation:sparkFade .65s ease-out forwards}
+@keyframes scifiSweep{to{background-position:-220% 0}}
+@keyframes scifiTitleIn{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes scifiBlink{50%{opacity:.3}}
+@keyframes sparkFade{to{opacity:0;transform:scale(0) translateY(-12px)}}
+@media(max-width:700px){.cinematic-hero:after{inset:10px}.scifi-hud{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:after,.cinematic-hero:before,.hero-content h1,.hero-content .description,.scifi-hud i{animation:none!important}.skill-card,.info-card,.btn:after{transition:none!important}}
