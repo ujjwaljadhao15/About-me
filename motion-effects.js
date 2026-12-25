@@ -2,9 +2,21 @@
 (() => {
  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const loader=document.getElementById('site-loader');
- const dismiss=()=>loader&&loader.classList.add('is-hidden');
- if(document.readyState==='complete')setTimeout(dismiss,220);else addEventListener('load',()=>setTimeout(dismiss,220),{once:true});
- setTimeout(dismiss,2600);
+ const percentNode=document.getElementById('loader-percent');
+ const progressNode=document.getElementById('loader-progress');
+ let progress=1, loaded=document.readyState==='complete', start=performance.now();
+ const paint=()=>{if(percentNode)percentNode.textContent=progress+'%';if(progressNode)progressNode.style.width=progress+'%'};
+ paint();
+ const finishLoad=()=>{loaded=true};
+ if(!loaded)addEventListener('load',finishLoad,{once:true});
+ // Show a smooth 1–100 count; hold at 90% until the browser's load event.
+ const progressTimer=setInterval(()=>{
+   const elapsed=performance.now()-start;
+   const target=loaded?100:Math.min(90,1+Math.floor(elapsed/85));
+   if(progress<target){progress=Math.min(target,progress+Math.max(1,Math.ceil((target-progress)/5)));paint();}
+   if(loaded&&progress>=100&&elapsed>900){clearInterval(progressTimer);setTimeout(()=>loader&&loader.classList.add('is-hidden'),250);}
+ },45);
+ setTimeout(()=>{loaded=true},12000);
  const cursor=document.querySelector('.custom-cursor');
  if(cursor&&!reduceMotion&&matchMedia('(hover: hover) and (pointer: fine)').matches){let x=innerWidth/2,y=innerHeight/2,raf=0;document.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;cursor.classList.add('is-visible');if(!raf)raf=requestAnimationFrame(()=>{cursor.style.left=x+'px';cursor.style.top=y+'px';raf=0})},{passive:true});document.addEventListener('pointerover',e=>{if(e.target.closest('a,button,[role="button"],input,textarea'))cursor.classList.add('is-hover')});document.addEventListener('pointerout',e=>{if(e.target.closest('a,button,[role="button"],input,textarea'))cursor.classList.remove('is-hover')});document.addEventListener('pointerleave',()=>cursor.classList.remove('is-visible'))}
  const targets=document.querySelectorAll('.section-title,.about-text,.info-card,.skill-card,.project-card,.contact-info,.contact-form');targets.forEach((el,i)=>el.style.setProperty('--reveal-delay',(i%4)*85+'ms'));
