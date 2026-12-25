@@ -46,3 +46,38 @@ section:not(.cinematic-hero){position:relative}
 @keyframes appleBreath{from{transform:scale(1);opacity:.55}to{transform:scale(1.08);opacity:1}}
 @media(max-width:768px){.cinematic-hero{min-height:auto}.hero-content h1{font-size:clamp(3rem,12vw,5rem)}nav{backdrop-filter:blur(16px)}.portrait-frame{border-radius:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinematic-hero:before,.hero-content h1,.hero-content .description{animation:none!important}.reveal{filter:none;translate:none;transition:none!important}.info-card,.skill-card,.project-card,.portrait-frame,.btn{transition:none!important}}
+
+
+/* Refined professional motion system */
+.custom-cursor,.hero-noise,.hero-orbit,.hero-scene,#hero-particles,
+.scifi-hud,.scifi-spark,#scifi-progress{display:none!important}
+.cinematic-hero{overflow:hidden;background:
+ radial-gradient(ellipse at 78% 38%,rgba(126,151,211,.15),transparent 34%),
+ radial-gradient(ellipse at 12% 82%,rgba(124,105,184,.10),transparent 32%),
+ linear-gradient(135deg,#090d19 0%,#0c1120 52%,#090d18 100%)}
+.cinematic-hero:before{content:"";position:absolute;z-index:-1;inset:-25%;
+ background:radial-gradient(ellipse at 50% 50%,rgba(156,178,226,.09),transparent 40%);
+ animation:ambientDrift 24s ease-in-out infinite alternate;pointer-events:none}
+.cinematic-hero:after{content:"";position:absolute;z-index:-1;width:min(42vw,560px);aspect-ratio:1;
+ right:5%;top:15%;border-radius:50%;border:1px solid rgba(200,216,248,.10);
+ background:radial-gradient(circle at 35% 30%,rgba(220,230,255,.12),rgba(121,146,201,.035) 42%,transparent 70%);
+ box-shadow:inset 0 0 90px rgba(173,193,235,.05),0 0 110px rgba(113,140,203,.08);
+ animation:orbFloat 14s ease-in-out infinite;pointer-events:none}
+.portrait-frame{transform:translateZ(0);will-change:transform}
+.portrait-frame:hover{transform:translateY(-5px) scale(1.008)}
+.hero-content h1{animation:softEnter .95s cubic-bezier(.2,.75,.25,1) both}
+.hero-content .description{animation:softEnter .95s .12s cubic-bezier(.2,.75,.25,1) both}
+.welcome,.hero-kicker{animation:softEnter .8s .04s both}
+.hero-meta{animation:softEnter .9s .24s both}
+.reveal{opacity:0;translate:0 26px;filter:blur(3px);transition:opacity .85s cubic-bezier(.2,.75,.25,1) var(--reveal-delay,0ms),translate .85s cubic-bezier(.2,.75,.25,1) var(--reveal-delay,0ms),filter .85s ease var(--reveal-delay,0ms)}
+.reveal.visible{opacity:1;translate:0 0;filter:blur(0)}
+.info-card,.skill-card,.project-card,.contact-form,.contact-info{transition:transform .55s cubic-bezier(.2,.75,.25,1),border-color .45s ease,box-shadow .55s ease}
+.info-card:hover,.skill-card:hover,.project-card:hover{transform:translateY(-6px);box-shadow:0 22px 58px rgba(0,0,0,.22)}
+nav{transition:background .35s ease,border-color .35s ease}
+#nav-links li a{transition:color .3s ease,opacity .3s ease}
+#nav-links li a:after{transition:width .35s ease,left .35s ease}
+@keyframes softEnter{from{opacity:0;transform:translate3d(0,22px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes ambientDrift{from{transform:translate3d(-2%,1%,0) scale(.96)}to{transform:translate3d(2%,-1%,0) scale(1.06)}}
+@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-10px,14px,0) scale(1.025)}}
+@media(max-width:768px){.cinematic-hero:after{width:70vw;right:-18%;top:16%;opacity:.65}.cinematic-hero:before{animation-duration:30s}}
+@media(prefers-reduced-motion:reduce){.cinematic-hero:before,.cinematic-hero:after,.hero-content h1,.hero-content .description,.welcome,.hero-kicker,.hero-meta{animation:none!important}.reveal{opacity:1;translate:none;filter:none;transition:none!important}.info-card,.skill-card,.project-card,.portrait-frame{transition:none!important}}
