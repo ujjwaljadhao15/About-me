@@ -2107,3 +2107,38 @@ nav a,#nav-links li a{color:#d9def0!important}
 @keyframes shruuBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
 @media(max-width:520px){#uj-ai-launcher .shruu-robot{flex-basis:42px;width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){#uj-ai-launcher .shruu-robot,.uj-ai-avatar .shruu-robot,.robot-antenna,.robot-signal,.robot-eye{animation:none!important}}
+
+
+/* UJ WEB & TECH 2.0 — interactive terminal and learning journey */
+:root{--uj2-bg:#070b16;--uj2-panel:rgba(13,20,39,.82);--uj2-line:rgba(132,158,220,.2);--uj2-blue:#4d8dff;--uj2-violet:#9475ff;--uj2-muted:#9aa9c7}
+#lab,#journey{position:relative;isolation:isolate;overflow:hidden}
+.uj-lab-section{padding:108px 8%;background:radial-gradient(ellipse at 50% 58%,rgba(35,87,185,.13),transparent 58%),#080c19}
+.uj-journey-section{padding:108px 8%;background:linear-gradient(180deg,#080c19,#0a1020)}
+.uj-lab-section:before,.uj-journey-section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(133,157,214,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(133,157,214,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)}
+.uj-terminal{width:min(880px,100%);margin:0 auto;border:1px solid rgba(117,148,220,.3);border-radius:20px;overflow:hidden;background:rgba(5,10,22,.92);box-shadow:0 25px 90px rgba(0,0,0,.35),0 0 50px rgba(48,100,220,.1);backdrop-filter:blur(18px)}
+.uj-terminal-bar{height:52px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid rgba(144,164,211,.14);background:rgba(255,255,255,.025);color:#9eacc9;font:12px ui-monospace,SFMono-Regular,Consolas,monospace}
+.uj-terminal-dots{position:absolute;left:18px;display:flex;gap:7px}.uj-terminal-dots i{width:9px;height:9px;border-radius:50%;background:#ff6c78}.uj-terminal-dots i:nth-child(2){background:#ffc45f}.uj-terminal-dots i:nth-child(3){background:#55d69b}
+.uj-terminal-live{position:absolute;right:18px;color:#76ddb2;font-size:10px;letter-spacing:.1em}.uj-terminal-live b{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5ee2a5;box-shadow:0 0 10px #5ee2a5;margin-right:6px}
+.uj-terminal-body{height:245px;overflow:auto;padding:22px 25px;color:#dbe5ff;font:13px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace}
+.uj-terminal-body p{margin:0 0 5px}.uj-terminal-body strong,.terminal-accent{color:#8fb6ff}.terminal-muted{color:#7685a6}.terminal-success{color:#6fe1b1}.terminal-error{color:#ff8996}
+.uj-terminal-form{display:flex;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid rgba(144,164,211,.13);background:rgba(255,255,255,.025)}
+.uj-terminal-form label{color:#8fb6ff;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.uj-terminal-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:13px ui-monospace,SFMono-Regular,Consolas,monospace}
+.uj-terminal-form input::placeholder{color:#65728e}.uj-terminal-form button{border:1px solid rgba(112,151,255,.35);border-radius:9px;background:rgba(65,116,238,.16);color:#cbdcff;padding:9px 13px;font-size:10px;letter-spacing:.1em;cursor:pointer}
+.uj-terminal-shortcuts{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 17px}.uj-terminal-shortcuts button{border:1px solid rgba(120,145,204,.2);border-radius:999px;background:rgba(255,255,255,.035);color:#9aabd0;padding:7px 12px;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;cursor:pointer;transition:.2s}.uj-terminal-shortcuts button:hover{border-color:#648fff;color:#fff;background:rgba(71,119,245,.12)}
+.uj-timeline{position:relative;width:min(850px,100%);margin:0 auto;display:grid;gap:0;padding-left:35px}
+.uj-timeline:before{content:"";position:absolute;left:8px;top:12px;bottom:25px;width:1px;background:linear-gradient(#4f91ff,#9b72ff,rgba(132,150,210,.15))}
+.uj-milestone{position:relative;padding:0 0 40px 28px}
+.uj-milestone:last-child{padding-bottom:0}
+.uj-milestone-dot{position:absolute;left:-33px;top:4px;width:12px;height:12px;border-radius:50%;background:#0c1530;border:2px solid #679dff;box-shadow:0 0 17px rgba(75,139,255,.55)}
+.uj-milestone.current .uj-milestone-dot{background:#9b7cff;border-color:#c4b3ff;box-shadow:0 0 22px rgba(150,113,255,.8)}
+.uj-milestone small{color:#8daeff;font-size:10px;letter-spacing:.17em;font-weight:700}
+.uj-milestone h3{margin:9px 0;color:#f2f5ff;font-size:22px;letter-spacing:-.03em}
+.uj-milestone p{max-width:650px;color:#9eabc5;line-height:1.8;font-size:14px}
+.uj-milestone-tag{display:inline-block;margin-top:13px;padding:6px 11px;border-radius:999px;border:1px solid rgba(112,147,236,.23);background:rgba(60,103,204,.1);color:#b7caff;font-size:11px}
+.uj-milestone{transition:transform .35s ease}.uj-milestone:hover{transform:translateX(5px)}
+#uj-scroll-progress{position:fixed;z-index:1500;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#398bff,#8b6dff,#58d9ff);box-shadow:0 0 14px rgba(78,139,255,.6);pointer-events:none}
+nav{position:sticky;top:0;backdrop-filter:blur(18px);background:rgba(8,12,25,.82)!important;border-bottom:1px solid rgba(136,158,210,.1)}
+nav ul li a.active{color:#9fc0ff!important}
+@media(max-width:700px){.uj-lab-section,.uj-journey-section{padding:78px 6%}.uj-terminal-body{height:220px;padding:17px;font-size:12px}.uj-terminal-form{gap:8px;padding:12px}.uj-terminal-form label{font-size:10px}.uj-terminal-form button{padding:8px}.uj-timeline{padding-left:27px}.uj-milestone h3{font-size:19px}.uj-milestone-dot{left:-25px}.uj-timeline:before{left:8px}}
+@media(prefers-reduced-motion:reduce){.uj-milestone{transition:none}#uj-scroll-progress{display:none}}
