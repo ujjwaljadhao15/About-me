@@ -81,6 +81,8 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#lab">Lab</a></li>
+        <li><a href="#journey">Journey</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
 
@@ -280,6 +282,50 @@
             <div class="project-actions"><a href="https://github.com/ujjwaljadhao15/About-me" target="_blank" rel="noopener noreferrer">View source ↗</a><a href="#home">Try Shruu on this site ↗</a></div>
         </article>
     </div>
+</section>
+
+
+<!-- INTERACTIVE DEVELOPER LAB -->
+<section id="lab" class="uj-lab-section">
+  <div class="section-title">
+    <p>EXPLORE THE PORTFOLIO</p>
+    <h2>Developer <span>Terminal</span></h2>
+  </div>
+  <p class="section-intro">A little interactive command line. Try a command to explore my work, skills and learning journey.</p>
+  <div class="uj-terminal" aria-label="Interactive portfolio terminal">
+    <div class="uj-terminal-bar"><div class="uj-terminal-dots"><i></i><i></i><i></i></div><span>ujjwal@portfolio:~</span><span class="uj-terminal-live"><b></b> ONLINE</span></div>
+    <div class="uj-terminal-body" id="uj-terminal-output" role="log" aria-live="polite">
+      <p class="terminal-muted">Welcome to UJ Web &amp; Tech interactive terminal.</p>
+      <p>Type <strong>help</strong> to see available commands.</p>
+    </div>
+    <form class="uj-terminal-form" id="uj-terminal-form">
+      <label for="uj-terminal-input"><span>ujjwal@uj:~$</span></label>
+      <input id="uj-terminal-input" name="command" type="text" autocomplete="off" spellcheck="false" placeholder="type help and press Enter" aria-label="Terminal command">
+      <button type="submit" aria-label="Run command">RUN ↗</button>
+    </form>
+    <div class="uj-terminal-shortcuts">
+      <button type="button" data-terminal-command="about">about</button>
+      <button type="button" data-terminal-command="skills">skills</button>
+      <button type="button" data-terminal-command="projects">projects</button>
+      <button type="button" data-terminal-command="contact">contact</button>
+      <button type="button" data-terminal-command="help">help</button>
+    </div>
+  </div>
+</section>
+
+<!-- DEVELOPER JOURNEY -->
+<section id="journey" class="uj-journey-section">
+  <div class="section-title">
+    <p>THE ROAD SO FAR</p>
+    <h2>My Learning <span>Journey</span></h2>
+  </div>
+  <p class="section-intro">A snapshot of what I have studied, built and am exploring next.</p>
+  <div class="uj-timeline">
+    <article class="uj-milestone"><span class="uj-milestone-dot"></span><small>FOUNDATIONS</small><h3>Programming Basics</h3><p>Completed foundational learning in C and C++, building problem-solving and programming logic.</p><span class="uj-milestone-tag">C · C++</span></article>
+    <article class="uj-milestone"><span class="uj-milestone-dot"></span><small>ENGINEERING</small><h3>AIML at TGPCET</h3><p>Studying Artificial Intelligence and Machine Learning at Tulsiramji Gaikwad-Patil College of Engineering and Technology, Nagpur.</p><span class="uj-milestone-tag">B.Tech · AIML</span></article>
+    <article class="uj-milestone"><span class="uj-milestone-dot"></span><small>BUILDING</small><h3>My Portfolio &amp; Shruu AI</h3><p>Built and deployed this portfolio with a Node.js backend, contact inbox, analytics and an integrated Gemini-powered assistant.</p><span class="uj-milestone-tag">HTML · CSS · JS · Node.js</span></article>
+    <article class="uj-milestone current"><span class="uj-milestone-dot"></span><small>CURRENT FOCUS</small><h3>Python, Web &amp; AI</h3><p>Continuing to learn Python, improve frontend development and explore practical AI and machine-learning projects.</p><span class="uj-milestone-tag">Learning in progress</span></article>
+  </div>
 </section>
 
 <!-- CONTACT SECTION -->
