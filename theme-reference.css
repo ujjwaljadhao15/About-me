@@ -24,3 +24,36 @@ nav a,#nav-links li a{color:#c5d2ca!important}#nav-links li a:hover,#nav-links l
 .contact-detail>span,.social-links a{background:#10231b!important;border-color:rgba(143,195,170,.2)!important}.social-links a,.contact-action{color:#d7e6dc!important}
 .footer{border-top:1px solid rgba(143,195,170,.18)!important}
 @media(max-width:768px){nav ul{background:#07150f!important}}
+
+
+/* Smooth, restrained motion pass */
+@keyframes ujFadeUp{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ujPhotoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes ujGlowPulse{0%,100%{opacity:.42;filter:blur(24px)}50%{opacity:.75;filter:blur(34px)}}
+@keyframes ujOrbitSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cinematic-copy>*{animation:ujFadeUp .75s cubic-bezier(.2,.7,.2,1) both}
+.cinematic-copy>*:nth-child(1){animation-delay:.08s}
+.cinematic-copy>*:nth-child(2){animation-delay:.16s}
+.cinematic-copy>*:nth-child(3){animation-delay:.24s}
+.cinematic-copy>*:nth-child(4){animation-delay:.32s}
+.cinematic-copy>*:nth-child(5){animation-delay:.4s}
+.cinematic-copy>*:nth-child(6){animation-delay:.48s}
+.portrait-frame{animation:ujFadeUp .95s .22s both,ujPhotoFloat 6s 1.2s ease-in-out infinite;will-change:transform}
+.portrait-backlight,.scene-glow{animation:ujGlowPulse 5s ease-in-out infinite}
+.scene-ring.ring-one{animation:ujOrbitSpin 32s linear infinite}
+.scene-ring.ring-two{animation:ujOrbitSpin 24s linear infinite reverse}
+.reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translate3d(0,0,0)}
+.info-card,.skill-card,.project-card,.contact-info,.contact-form{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease,background .35s ease}
+.info-card:hover,.skill-card:hover,.project-card:hover{transform:translateY(-7px)}
+.hero-buttons .btn,.btn,.social-links a,#nav-links a{transition:transform .25s ease,color .25s ease,background .25s ease,box-shadow .25s ease}
+.hero-buttons .btn:hover,.btn:hover{transform:translateY(-3px)}
+.social-links a:hover{transform:translateY(-4px)}
+#nav-links li a:after{transform-origin:left;transition:transform .3s ease}
+.portrait-frame img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.portrait-frame:hover img{transform:scale(1.025);filter:saturate(1.08)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+ .reveal{opacity:1!important;transform:none!important}
+}
+@media(hover:none){.info-card:hover,.skill-card:hover,.project-card:hover{transform:none}.portrait-frame{animation:ujFadeUp .95s .22s both}}
