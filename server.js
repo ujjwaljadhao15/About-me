@@ -220,7 +220,8 @@ app.get("/style.css", (req, res) => res.sendFile(path.join(__dirname, "style.css
 app.get("/script.js", (req, res) => res.sendFile(path.join(__dirname, "script.js")));
 app.get("/analytics.js", (req, res) => res.sendFile(path.join(__dirname, "analytics.js")));
 app.get("/robots.txt", (req, res) => res.sendFile(path.join(__dirname, "robots.txt")));
-app.get("/sitemap.xml", (req, res) => res.sendFile(path.join(__dirname, "sitemap.xml")));app.get("/apple-cinematic.css", (req, res) => res.sendFile(path.join(__dirname, "apple-cinematic.css")));app.get("/chat-widget.js", (req, res) => res.sendFile(path.join(__dirname, "chat-widget.js")));
+app.get("/sitemap.xml", (req, res) => res.sendFile(path.join(__dirname, "sitemap.xml")));
+app.get("/chat-widget.js", (req, res) => res.sendFile(path.join(__dirname, "chat-widget.js")));
 app.get("/apple-cinematic.js", (req, res) => res.sendFile(path.join(__dirname, "apple-cinematic.js")));
 app.get("/motion-effects.js", (req, res) => res.sendFile(path.join(__dirname, "motion-effects.js")));
 app.get("/favicon.svg", (req, res) => res.sendFile(path.join(__dirname, "favicon.svg")));
