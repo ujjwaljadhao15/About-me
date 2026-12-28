@@ -302,49 +302,28 @@ console.log("Ujjwal's portfolio frontend ready.");
 })();
 
 
-/* UJ WEB & TECH 2.0 — safe portfolio terminal, active navigation and scroll progress */
+/* UJ Web & Tech — scroll progress and active section navigation */
 (() => {
- const form=document.getElementById('uj-terminal-form');
- const input=document.getElementById('uj-terminal-input');
- const output=document.getElementById('uj-terminal-output');
- if(form&&input&&output){
-  const commands={
-   help:()=>['Available commands:','<span class="terminal-accent">about</span> — who I am','<span class="terminal-accent">skills</span> — technologies I am learning','<span class="terminal-accent">projects</span> — what I have built','<span class="terminal-accent">journey</span> — my learning path','<span class="terminal-accent">contact</span> — ways to connect','<span class="terminal-accent">github</span> — open my GitHub','<span class="terminal-accent">clear</span> — clear terminal'],
-   about:()=>['<span class="terminal-success">Ujjwal Jadhao</span>','AIML engineering student at TGPCET, Nagpur.','Interested in AI, web development and building useful digital experiences.'],
-   skills:()=>['C and C++ — fundamentals completed','Python — currently learning','HTML, CSS and JavaScript — used for web projects','Node.js and Express — portfolio backend'],
-   projects:()=>['01 · Personal Portfolio — live and deployed','02 · Shruu❤️ — Gemini-powered portfolio assistant','Open the Projects section to explore the details.'],
-   journey:()=>['My journey: programming foundations → AIML engineering → portfolio + Shruu AI → Python, web and AI exploration.'],
-   contact:()=>['Jumping to the Contact section…'],
-   github:()=>['Opening GitHub profile…'],
-   clear:()=>[]
-  };
-  function run(raw){
-   const command=raw.trim().toLowerCase();
-   if(!command)return;
-   const line=document.createElement('p');line.innerHTML='<span class="terminal-accent">ujjwal@uj:~$</span> '+command;output.appendChild(line);
-   if(!Object.prototype.hasOwnProperty.call(commands,command)){
-    const err=document.createElement('p');err.className='terminal-error';err.textContent='Command not found. Type "help" to see available commands.';output.appendChild(err);
-   }else if(command==='clear'){output.replaceChildren();input.focus();return;}
-   else{
-    commands[command]().forEach((item)=>{const p=document.createElement('p');p.innerHTML=item;output.appendChild(p)});
-    if(command==='contact')document.getElementById('contact')?.scrollIntoView({behavior:'smooth'});
-    if(command==='github')window.open('https://github.com/ujjwaljadhao15','_blank','noopener,noreferrer');
-    if(command==='journey')document.getElementById('journey')?.scrollIntoView({behavior:'smooth'});
-    if(command==='projects')document.getElementById('projects')?.scrollIntoView({behavior:'smooth'});
-   }
-   output.scrollTop=output.scrollHeight;
-  }
-  form.addEventListener('submit',e=>{e.preventDefault();run(input.value);input.value='';});
-  document.querySelectorAll('[data-terminal-command]').forEach(button=>button.addEventListener('click',()=>run(button.dataset.terminalCommand)));
- }
- const progress=document.createElement('div');progress.id='uj-scroll-progress';progress.setAttribute('aria-hidden','true');document.body.appendChild(progress);
+ const progress=document.createElement('div');
+ progress.id='uj-scroll-progress';
+ progress.setAttribute('aria-hidden','true');
+ document.body.appendChild(progress);
  let ticking=false;
- function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';ticking=false;}
- window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateProgress);ticking=true;}},{passive:true});updateProgress();
+ function updateProgress(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(max>0?scrollY/max*100:0)+'%';
+  ticking=false;
+ }
+ window.addEventListener('scroll',()=>{
+  if(!ticking){requestAnimationFrame(updateProgress);ticking=true;}
+ },{passive:true});
+ updateProgress();
  const navAnchors=[...document.querySelectorAll('#nav-links a[href^="#"]')];
  const sections=navAnchors.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
  if('IntersectionObserver'in window&&sections.length){
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navAnchors.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting) navAnchors.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+  }),{rootMargin:'-35% 0px -55% 0px'});
   sections.forEach(section=>observer.observe(section));
  }
 })();
